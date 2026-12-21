@@ -349,10 +349,11 @@ say "real" rather than leaving the scalars unspecified.
 
 ### Additional sections from the course review sheets
 
-Each section below has at least 12 questions, including at least two reasoning prompts.
+Each section below has at least 11 questions, including at least two reasoning prompts.
 Most concepts have one true and one false question; see the note on the topic badge in §6.
-Some items go slightly past the review sheets and may be optional: `5.2-eigenvectors-under-similarity`,
-`5.3-powers-using-diagonalization` and `2.9-coordinate-reconstruction`.
+Some items go slightly past the review sheets and were kept by instructor decision:
+`5.2-eigenvectors-under-similarity` and `2.9-basis-coordinates-03` (both rated difficulty 3),
+and `5.3-powers-using-diagonalization`.
 
 - §§2.1–2.3 cover matrix operations, inverses and the invertible matrix theorem.
 - §§2.8–2.9 cover subspaces, bases, coordinates, dimension and rank.
@@ -519,7 +520,7 @@ Recommended order:
 1. ~~Instructor review of the existing §1.1–1.2 bank.~~ Done; the bank grew from 53 to 74 items in response.
 2. ~~Add or revise questions where coverage is thin.~~ Done for singleton concepts; every concept now has at least two questions.
 3. ~~Add course presets (“Homework 1: §§1.1–1.2”).~~ Dropped deliberately — see §7.
-4. Improve second-stage “Why?” coverage. Coverage is 99/489 overall, and **every
+4. Improve second-stage “Why?” coverage. Coverage is 100/487 overall, and **every
    difficulty-3 item has one** — treat that as the standing rule when adding hard
    items. It had quietly lapsed for six items across §§1.4–1.7 before being caught
    and fixed; a claim in this document that it held was wrong at the time.
@@ -531,7 +532,7 @@ Recommended order:
 These were identified in review before the first public release and held back to
 keep it shippable. None is a defect; each is a real improvement.
 
-- **More second-stage prompts.** Coverage is 99/489, so a twelve-question session
+- **More second-stage prompts.** Coverage is 100/487, so a twelve-question session
   meets about two and a half. Several exam-central concepts have none at all:
   `linear-transformation` 0/6, `onto` 0/5, `one-to-one` 0/5, `linear-independence`
   0/5, `function-vocabulary` 0/7, `standard-matrix` 1/8. Strengthen those first
@@ -548,7 +549,7 @@ keep it shippable. None is a defect; each is a real improvement.
   first, then a question within it, matches the model section 2 describes and
   makes within-session resurfacing natural. Reasoning performance is already
   recorded per concept (`whySeen` / `whyMissed`) and feeds `conceptWeakness`.
-- **Concrete items in §§1.1–1.2.** Only 19 of 489 statements display an actual
+- **Concrete items in §§1.1–1.2.** Only 19 of 487 statements display an actual
   matrix, and §1.1, §1.2, §1.7 and §1.8 have none. §1.2 is the worst case: it is
   about echelon forms and pivots, and a student never sees one. Section 3 already
   sanctions small displayed matrices for identifying a pivot or a free variable.
@@ -557,7 +558,7 @@ keep it shippable. None is a defect; each is a real improvement.
   cheap half of the fix.
 7. ~~Only after the pedagogy feels right, expand to §§1.3+.~~ §§1.3–1.5 and §§1.7–1.9 added.
 
-Difficulty is bottom-heavy (199 / 256 / 34 across levels 1–3), though far less so
+Difficulty is bottom-heavy (199 / 251 / 37 across levels 1–3), though far less so
 than it was, and level 2 is now the largest group. This is deliberate for §1.1,
 which is genuinely easy material, and has been accepted. Revisit it if later
 sections inherit the same shape without the same excuse.

@@ -17,7 +17,7 @@ A lightweight, static practice app for introductory linear algebra. It is intend
 - Responsive layout for desktop and mobile.
 - Math rendering through MathJax loaded from jsDelivr.
 
-The bank contains 489 independently written questions covering §§1.1–1.5, 1.7–1.9, 2.1–2.3, 2.8–2.9, 3.1–3.2, 5.1–5.3, and 6.1–6.5.
+The bank contains 487 independently written questions covering §§1.1–1.5, 1.7–1.9, 2.1–2.3, 2.8–2.9, 3.1–3.2, 5.1–5.3, and 6.1–6.5.
 
 ## Run locally
 

@@ -4917,38 +4917,25 @@ window.QUESTION_BANK = [
     "explanation": "A plane has a two-vector basis, so its coordinate vectors have two entries."
   },
   {
-    "id": "2.9-coordinate-reconstruction-01",
+    "id": "2.9-basis-coordinates-03",
     "section": "2.9",
-    "topic": "Coordinate reconstruction",
-    "concept": "coordinate-reconstruction",
-    "statement": "If the columns of \\(P\\) form an ordered basis \\(B\\) of \\(\\mathbb R^n\\), then \\([\\mathbf{x}]_B=P\\mathbf{x}\\) for every \\(\\mathbf{x}\\).",
-    "answer": false,
-    "difficulty": 2,
+    "topic": "Basis coordinates",
+    "concept": "basis-coordinates",
+    "statement": "For a basis \\(B\\) of \\(W\\), \\([\\mathbf{u}+\\mathbf{v}]_B=[\\mathbf{u}]_B+[\\mathbf{v}]_B\\) for \\(\\mathbf{u},\\mathbf{v}\\in W\\).",
+    "answer": true,
+    "difficulty": 3,
     "variant": "core",
-    "misconception": "Basis vectors should be placed in rows.",
-    "explanation": "The reconstruction equation is \\(P[\\mathbf{x}]_B=\\mathbf{x}\\). To get coordinates apply \\(P^{-1}\\).",
-    "counterexample": "For \\(P=2I\\) and \\(\\mathbf{x}=\\mathbf{e}_1\\), the first coordinate is \\(1/2\\), while the first entry of \\(P\\mathbf{x}\\) is \\(2\\).",
+    "misconception": "Coordinates of a sum are unrelated to the coordinates of the terms.",
+    "explanation": "Adding the basis expansions adds corresponding coefficients. Uniqueness identifies those sums as the coordinates.",
     "why": {
-      "prompt": "What does \\(P\\) do to a column of weights?",
+      "prompt": "After adding the expansions of \\(\\mathbf{u}\\) and \\(\\mathbf{v}\\) in \\(B\\), what guarantees that the result gives the coordinates of \\(\\mathbf{u}+\\mathbf{v}\\)?",
       "choices": [
-        "Forms the weighted sum of the basis vectors.",
-        "Extracts coordinates in \\(B\\) from every input.",
-        "Always leaves the weights unchanged."
+        "Each vector has only one expansion in a basis.",
+        "The vectors in a basis are pairwise orthogonal.",
+        "The vectors in a basis are unit vectors."
       ],
       "correct": 0
     }
-  },
-  {
-    "id": "2.9-coordinate-reconstruction-02",
-    "section": "2.9",
-    "topic": "Coordinate reconstruction",
-    "concept": "coordinate-reconstruction",
-    "statement": "For a basis \\(B\\) of \\(W\\), \\([\\mathbf{u}+\\mathbf{v}]_B=[\\mathbf{u}]_B+[\\mathbf{v}]_B\\) for \\(\\mathbf{u},\\mathbf{v}\\in W\\).",
-    "answer": true,
-    "difficulty": 2,
-    "variant": "core",
-    "misconception": "Basis vectors should be placed in rows.",
-    "explanation": "Adding the basis expansions adds corresponding coefficients. Uniqueness identifies those sums as the coordinates."
   },
   {
     "id": "2.9-rank-from-pivots-01",
@@ -5751,10 +5738,19 @@ window.QUESTION_BANK = [
     "concept": "eigenvectors-under-similarity",
     "statement": "If \\(B=P^{-1}AP\\) and \\(A\\mathbf{v}=3\\mathbf{v}\\) with \\(\\mathbf{v}\\ne\\mathbf{0}\\), then \\(P^{-1}\\mathbf{v}\\) is an eigenvector of \\(B\\).",
     "answer": true,
-    "difficulty": 2,
+    "difficulty": 3,
     "variant": "core",
     "misconception": "Similarity leaves every eigenvector fixed.",
-    "explanation": "Multiplying gives \\(BP^{-1}\\mathbf{v}=P^{-1}A\\mathbf{v}=3P^{-1}\\mathbf{v}\\). Invertibility keeps the vector nonzero."
+    "explanation": "Multiplying gives \\(BP^{-1}\\mathbf{v}=P^{-1}A\\mathbf{v}=3P^{-1}\\mathbf{v}\\). Invertibility keeps the vector nonzero.",
+    "why": {
+      "prompt": "Which matrix equals \\(BP^{-1}\\)?",
+      "choices": [
+        "\\(P^{-1}A\\)",
+        "\\(AP^{-1}\\)",
+        "\\(PA\\)"
+      ],
+      "correct": 0
+    }
   },
   {
     "id": "5.2-eigenvectors-under-similarity-02",
@@ -5763,11 +5759,20 @@ window.QUESTION_BANK = [
     "concept": "eigenvectors-under-similarity",
     "statement": "Similar matrices must have identical eigenspaces for each common eigenvalue.",
     "answer": false,
-    "difficulty": 2,
+    "difficulty": 3,
     "variant": "core",
     "misconception": "Similarity leaves every eigenvector fixed.",
     "explanation": "Changing coordinates can move the eigenspaces.",
-    "counterexample": "Let \\(P=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\). Then \\(P^{-1}\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}P=\\begin{bmatrix}2&0\\\\0&1\\end{bmatrix}\\). The eigenspace for \\(1\\) is the first axis for one matrix and the second axis for the other."
+    "counterexample": "Let \\(P=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\). Then \\(P^{-1}\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}P=\\begin{bmatrix}2&0\\\\0&1\\end{bmatrix}\\). The eigenspace for \\(1\\) is the first axis for one matrix and the second axis for the other.",
+    "why": {
+      "prompt": "If \\(B=P^{-1}AP\\) and \\(\\mathbf{v}\\) is an eigenvector of \\(A\\), which vector must be an eigenvector of \\(B\\)?",
+      "choices": [
+        "\\(P^{-1}\\mathbf{v}\\)",
+        "\\(\\mathbf{v}\\)",
+        "\\(P\\mathbf{v}\\)"
+      ],
+      "correct": 0
+    }
   },
   {
     "id": "5.2-row-operations-and-eigenvalues-01",
@@ -6619,6 +6624,18 @@ window.QUESTION_BANK = [
     "explanation": "The two output vectors still span the original plane. No third direction is added."
   },
   {
+    "id": "6.4-gram-schmidt-spans-03",
+    "section": "6.4",
+    "topic": "Gram-Schmidt spans",
+    "concept": "gram-schmidt-spans",
+    "statement": "If the input list is linearly independent, every Gram-Schmidt remainder is nonzero.",
+    "answer": true,
+    "difficulty": 2,
+    "variant": "hypothesis",
+    "misconception": "Nonzero inputs suffice to avoid zero remainders.",
+    "explanation": "A zero remainder would express that input as a combination of earlier directions, which span the earlier inputs."
+  },
+  {
     "id": "6.4-removing-projections-01",
     "section": "6.4",
     "topic": "Removing projections",
@@ -6699,40 +6716,6 @@ window.QUESTION_BANK = [
     "variant": "core",
     "misconception": "Orthogonalization automatically normalizes.",
     "explanation": "The nonzero rescalings preserve span and orthogonality and set each length to one."
-  },
-  {
-    "id": "6.4-breakdown-in-gram-schmidt-01",
-    "section": "6.4",
-    "topic": "Breakdown in Gram-Schmidt",
-    "concept": "breakdown-in-gram-schmidt",
-    "statement": "If the input list is linearly independent, every Gram-Schmidt remainder is nonzero.",
-    "answer": true,
-    "difficulty": 2,
-    "variant": "hypothesis",
-    "misconception": "Nonzero inputs suffice to avoid zero remainders.",
-    "explanation": "A zero remainder would express that input as a combination of earlier directions, which span the earlier inputs."
-  },
-  {
-    "id": "6.4-breakdown-in-gram-schmidt-02",
-    "section": "6.4",
-    "topic": "Breakdown in Gram-Schmidt",
-    "concept": "breakdown-in-gram-schmidt",
-    "statement": "If every input vector is nonzero, every Gram-Schmidt remainder must be nonzero.",
-    "answer": false,
-    "difficulty": 2,
-    "variant": "hypothesis",
-    "misconception": "Nonzero inputs suffice to avoid zero remainders.",
-    "explanation": "A later vector may already lie in the earlier span.",
-    "counterexample": "Starting with \\(\\mathbf{e}_1,2\\mathbf{e}_1\\), the second projection removes the entire second vector.",
-    "why": {
-      "prompt": "When does a remainder vanish?",
-      "choices": [
-        "The input lies in the span of earlier inputs.",
-        "The input is perpendicular to every earlier input and has length one.",
-        "An earlier input has length greater than one."
-      ],
-      "correct": 0
-    }
   },
   {
     "id": "6.4-qr-factorization-01",
