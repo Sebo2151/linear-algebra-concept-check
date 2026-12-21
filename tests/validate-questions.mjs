@@ -47,7 +47,8 @@ if (!Array.isArray(bank) || bank.length === 0) {
 } else {
   const ids = new Set();
   const statements = new Set();
-  const validSections = new Set(["1.1", "1.2", "1.3", "1.4", "1.5", "1.7", "1.8", "1.9"]);
+  const validSections = new Set(["1.1", "1.2", "1.3", "1.4", "1.5", "1.7", "1.8", "1.9",
+    "2.1", "2.2", "2.3", "2.8", "2.9", "3.1", "3.2", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "6.4", "6.5"]);
   let trueCount = 0;
 
   for (const [i, q] of bank.entries()) {
@@ -68,6 +69,7 @@ if (!Array.isArray(bank) || bank.length === 0) {
     if (!["core","hypothesis"].includes(q.variant)) errors.push(`${label}: invalid variant ${q.variant}`);
     if (q.answer === true) trueCount += 1;
 
+    if (q.difficulty === 3 && !q.why) errors.push(`${label}: difficulty 3 requires a reasoning prompt`);
     if (q.why) {
       if (!Array.isArray(q.why.choices) || q.why.choices.length < 2) {
         errors.push(`${label}: why.choices must contain at least two choices`);
@@ -92,6 +94,7 @@ if (!Array.isArray(bank) || bank.length === 0) {
     const qs = bank.filter(q => q.section === section);
     const t = qs.filter(q => q.answer).length;
     const ratioSection = qs.length ? t / qs.length : 0;
+    if (!qs.length) errors.push(`Section ${section} has no questions.`);
     if (qs.length < 10) warnings.push(`Section ${section} has only ${qs.length} questions.`);
     if (ratioSection < 0.35 || ratioSection > 0.65) {
       warnings.push(`Section ${section} truth-value balance is ${t}/${qs.length} true.`);
