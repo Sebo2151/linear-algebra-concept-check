@@ -93,7 +93,11 @@
 
   function renderQuestion(q) {
     el("sectionBadge").textContent = `Section ${q.section}`;
-    el("topicBadge").textContent = q.topic;
+    // The topic is withheld until the answer is in. Many topics hold one true and
+    // one false question, so naming the topic up front would let a student infer
+    // the answer from having seen its partner.
+    el("topicBadge").textContent = "";
+    el("topicBadge").classList.add("hidden");
     el("progressText").textContent = `${state.questionNumber} of ${state.targetLength}`;
     el("progressFill").style.width = `${((state.questionNumber - 1) / state.targetLength) * 100}%`;
     // Difficulty and variant are deliberately not shown. They read as internal
@@ -261,6 +265,8 @@
   }
 
   function revealExplanation(q) {
+    el("topicBadge").textContent = q.topic;
+    el("topicBadge").classList.remove("hidden");
     el("explanationText").innerHTML = q.explanation;
     if (q.counterexample) {
       el("counterexampleBox").innerHTML = q.counterexample;
